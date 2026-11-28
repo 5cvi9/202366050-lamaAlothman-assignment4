@@ -417,3 +417,132 @@ async function loadRepos() {
 
 retryBtn.addEventListener("click", loadRepos);
 loadRepos();
+
+// ========================================
+// INTERACTIVE PROJECT DETAILS
+// ========================================
+
+const projectDetails = {
+    "route-repair": {
+        title: "RouteRepair",
+        image: "assets/images/p5.jpg",
+        alt: "RouteRepair networking game",
+
+        description:
+            "An interactive educational game that helps " +
+            "students practice networking concepts through " +
+            "practical troubleshooting missions.",
+
+        features: [
+            "Routing and subnetting exercises",
+            "Firewall troubleshooting",
+            "Network recovery missions",
+            "Interactive learning experience"
+        ],
+
+        technologies: [
+            "React",
+            "Vite",
+            "TypeScript",
+            "Tailwind CSS"
+        ],
+
+        course: "ICS 343 · Group Project"
+    },
+
+    "studyverse": {
+        title: "KFUPM StudyVerse",
+        image: "assets/images/p7.png",
+        alt: "KFUPM StudyVerse application",
+
+        description:
+            "A gamified study application designed to " +
+            "help KFUPM students stay focused and track " +
+            "their academic progress through a virtual campus.",
+
+        features: [
+            "Focused study sessions",
+            "Virtual campus building",
+            "Study streaks and achievements",
+            "Leaderboards and progress tracking"
+        ],
+
+        technologies: [
+            "Figma",
+            "UI/UX Design"
+        ],
+
+        course: "SWE 206 · Group Project"
+    }
+};
+
+const projectDialog =
+    document.getElementById("project-dialog");
+
+const detailsButtons =
+    document.querySelectorAll(".project-details-btn");
+
+const closeProjectDialog =
+    document.getElementById("close-project-dialog");
+
+// Populate a list safely using DOM methods
+function renderDetailsList(elementId, items) {
+    const list = document.getElementById(elementId);
+
+    list.replaceChildren();
+
+    items.forEach((item) => {
+        const li = document.createElement("li");
+
+        li.textContent = item;
+        list.appendChild(li);
+    });
+}
+
+// Populate and open the selected project dialog
+function openProjectDetails(projectId) {
+    const project = projectDetails[projectId];
+
+    if (!project) {
+        return;
+    }
+
+    document.getElementById("dialog-title")
+        .textContent = project.title;
+
+    const dialogImage =
+        document.getElementById("dialog-image");
+
+    dialogImage.src = project.image;
+    dialogImage.alt = project.alt;
+
+    document.getElementById("dialog-description")
+        .textContent = project.description;
+
+    document.getElementById("dialog-course")
+        .textContent = project.course;
+
+    renderDetailsList(
+        "dialog-features",
+        project.features
+    );
+
+    renderDetailsList(
+        "dialog-technologies",
+        project.technologies
+    );
+
+    projectDialog.showModal();
+}
+
+// Open details when a project button is clicked
+detailsButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        openProjectDetails(button.dataset.project);
+    });
+});
+
+// Close the dialog
+closeProjectDialog.addEventListener("click", () => {
+    projectDialog.close();
+});

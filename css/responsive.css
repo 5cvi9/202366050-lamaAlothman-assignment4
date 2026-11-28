@@ -114,4 +114,19 @@
     .skill-card {
         padding: 20px;
     }
+
+    /* Project details on mobile */
+
+    .project-dialog {
+        padding: 18px;
+        max-height: 90vh;
+    }
+
+    .dialog-header h2 {
+        font-size: 1.3rem;
+    }
+
+    #dialog-image {
+        max-height: 180px;
+    }
 }

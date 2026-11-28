@@ -268,6 +268,11 @@
                         ICS 343 · Group Project
                     </small>
 
+                    <button type="button" class="project-details-btn" data-project="route-repair"
+                        aria-haspopup="dialog">
+                        View Details
+                    </button>
+
                 </article>
 
 
@@ -304,6 +309,9 @@
                     <small>
                         SWE 206 · Group Project
                     </small>
+                    <button type="button" class="project-details-btn" data-project="studyverse" aria-haspopup="dialog">
+                        View Details
+                    </button>
 
                 </article>
 
@@ -425,7 +433,36 @@
         <p>&copy; 2026 Lama Alothman</p>
     </footer>
 
+    <!-- PROJECT DETAILS DIALOG -->
 
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+
+        <div class="dialog-header">
+            <h2 id="dialog-title"></h2>
+
+            <button type="button" id="close-project-dialog" class="dialog-close" aria-label="Close project details">
+                &times;
+            </button>
+        </div>
+
+        <div class="dialog-content">
+
+            <img id="dialog-image" src="assets/images/p5.jpg" alt="Project preview">
+
+            <h3>Project Overview</h3>
+            <p id="dialog-description"></p>
+
+            <h3>Key Features</h3>
+            <ul id="dialog-features"></ul>
+
+            <h3>Technologies &amp; Tools</h3>
+            <ul id="dialog-technologies" class="skill-tags"></ul>
+
+            <p id="dialog-course" class="dialog-course"></p>
+
+        </div>
+
+    </dialog>
 
     <script src="js/script.js"></script>
 
