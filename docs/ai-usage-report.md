@@ -1,11 +1,11 @@
-# AI Usage Report — Assignment 4
+# AI Usage Report - Assignment 4
 
 ## Personal Portfolio Web Application
 
 | Information | Details |
 |---|---|
-| Course | SWE 363 — Web Engineering |
-| Assignment | 4 — Personal Web Application |
+| Course | SWE 363 - Web Engineering |
+| Assignment | 4 - Personal Web Application |
 | Student Name | Lama Alothman |
 | Student ID | 202366050 |
 | University | King Fahd University of Petroleum and Minerals (KFUPM) |
@@ -143,8 +143,9 @@ All entries refer to ChatGPT (GPT-6.2). The primary development and documentatio
 
 The identifiers represent logical AI-assisted activities rather than individual conversation messages.
 
-| ID | Tool and Model | Date | Purpose | Files or Resources Affected | Integration and Verification |
+| ID | Tool (model) | Date | Purpose | Files affected | What you changed and how you verified it |
 |---|---|---|---|---|---|
+| C01 | ChatGPT (GPT-6.2) | 2026-11-28 | Assignment4-SWE343 conversation | Application, documentation and presentation | Integrated suggestions manually, supplied screenshots and commit history, and completed the recorded demonstration. |
 | A01 | ChatGPT (GPT-6.2) | 2026-11-28 | Requirements analysis and development planning | Assignment instructions and project planning | Reviewed the existing portfolio and organized the remaining work into development, testing, deployment, documentation, and presentation stages. |
 | A02 | ChatGPT (GPT-6.2) | 2026-11-28 | Repository initialization | Assignment 4 repository and inherited source files | Transferred the Assignment 3 implementation into the Assignment 4 repository and committed the initial project foundation. |
 | A03 | ChatGPT (GPT-6.2) | 2026-11-28 | Hero section enhancement | `index.html`, CSS files | Integrated direct navigation buttons while preserving the original portfolio design. |
@@ -172,6 +173,11 @@ The identifiers represent logical AI-assisted activities rather than individual 
 | A25 | ChatGPT (GPT-6.2) | 2026-11-28 | User Guide generation | `docs/user-guide.md` | Used AI-generated visitor instructions, feature walkthroughs, examples, accessibility guidance, and troubleshooting information. |
 | A26 | ChatGPT (GPT-6.2) | 2026-11-28 | Testing Report generation | `docs/testing-report.md` | Used AI-generated testing documentation based on recorded Lighthouse results, development observations, source code behavior, and defined test scenarios. |
 | A27 | ChatGPT (GPT-6.2) | 2026-11-28 | AI Usage Report generation | `docs/ai-usage-report.md` | Used AI assistance to organize the usage log, commit history, development reflection, evidence requirements, and academic integrity declaration. |
+| A28 | ChatGPT (GPT-6.2) | 2026-11-28 | Presentation slide generation | `presentation/slides.pdf`, original PowerPoint | Reviewed the slides and requested removal of visible browser tabs. |
+| A29 | ChatGPT (GPT-6.2) | 2026-11-28 | Presentation visual revision | `slides-clean.pdf`, `slides-clean.pptx` | Requested a cleaner website image without browser tabs; revised files were generated. |
+| A30 | ChatGPT (GPT-6.2) | 2026-11-28 | Presentation script and revisions | Demonstration script, `presentation/demo-video.mp4` | Requested simpler wording, coverage of all four assignments and a shorter script after rehearsal exceeded six minutes. Video completion was confirmed by the student. |
+| A31 | ChatGPT (GPT-6.2) | 2026-11-28 | Recording and responsive demonstration guidance | Presentation workflow | Received Chrome responsive-view and timing guidance; requested a shorter alternative. |
+| A32 | ChatGPT (GPT-6.2) | 2026-11-28 | Final evidence organization and report revision | AI evidence ZIP, `docs/ai-usage-report.md` | Preserved existing original artifacts and added available presentation outputs; Updated conversation export was supplied and checked for presentation and evidence-preparation turns. |
 
 ### 3.1 Git Workflow Assistance
 
@@ -679,6 +685,10 @@ Documentation claims must remain consistent with the submitted source code and a
 
 ---
 
+### 4.18 Presentation and Video Preparation
+
+ChatGPT generated the original presentation slides in PDF and PowerPoint formats and revised the images after I requested that visible browser tabs be removed. Both versions are retained as AI-generated artifacts. ChatGPT also drafted and revised the English presentation script, including the live demonstration, architecture overview, AI integration, technical challenges, innovative solutions, lessons learned, and future work. I requested that the script cover the complete portfolio across all four assignments rather than only Assignment 4. After a rehearsal exceeded six minutes, I requested a shorter version. I completed the video recording. AI assistance also included guidance on Chrome responsive mode and recording timing. The documented AI contribution includes slide and script generation; no AI-generated voice-over or AI video editing is established by the available conversation.
+
 ## 5. Git Commit History and AI Attribution
 
 ### 5.1 Attribution Approach
@@ -703,19 +713,19 @@ All listed commits were recorded on November 28, 2026.
 
 | ID | Date | Commit Hash | Git Commit Message | AI Tool | AI Assistance |
 |---|---|---|---|---|---|
-| C01 | 2026-11-28 | `1dd97aa` | Initial commit | Not attributed | Initial repository creation |
-| C02 | 2026-11-28 | `d88d43d` | chore: initialize assignment 4 from assignment 3 Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Repository initialization and development guidance |
-| C03 | 2026-11-28 | `26794e6` | feat: enhance hero section with responsive navigation buttons Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Hero markup, styling, and responsive navigation actions |
-| C04 | 2026-11-28 | `94e66af` | feat: add responsive technical skills section Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Skills section structure, reusable cards, and responsive styling |
-| C05 | 2026-11-28 | `1a672d2` | feat: implement interactive project details dialog Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Dialog markup, structured project data, dynamic rendering, and debugging |
-| C06 | 2026-11-28 | `e075b0b` | feat: add dynamic GitHub insights dashboard Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Repository aggregation, language visualization, and API response reuse |
-| C07 | 2026-11-28 | `765ed11` | feat: integrate functional contact form with Formspree Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Formspree integration, asynchronous submission, loading states, and error handling |
-| C08 | 2026-11-28 | `1b5be76` | fix: improve accessibility, responsive layout, SEO and error handling Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Final code review and quality improvement suggestions |
-| C09 | 2026-11-28 | `658fbfa` | docs: add portfolio screenshots and Lighthouse testing evidence Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Evidence selection, screenshot organization, naming, and Git guidance |
-| C10 | 2026-11-28 | `8a151d9` | docs: add comprehensive assignment 4 README with architecture, features, setup, testing and deployment Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Comprehensive README generation |
-| C11 | 2026-11-28 | `780f9eb` | docs: add comprehensive technical documentation covering architecture, implementation, API integration and quality evaluation Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Technical documentation, implementation explanations, and diagrams |
-| C12 | 2026-11-28 | `be2353d` | docs: add comprehensive user guide with feature walkthroughs, accessibility and troubleshooting Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | User Guide generation |
-| C13 | 2026-11-28 | `fd6b7d3` | docs: add comprehensive testing and quality assurance report with functional test cases and Lighthouse evidence Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Testing Report generation and interpretation of available evidence |
+| G01 | 2026-11-28 | `1dd97aa` | Initial commit | Not attributed | Initial repository creation |
+| G02 | 2026-11-28 | `d88d43d` | chore: initialize assignment 4 from assignment 3 Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Repository initialization and development guidance |
+| G03 | 2026-11-28 | `26794e6` | feat: enhance hero section with responsive navigation buttons Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Hero markup, styling, and responsive navigation actions |
+| G04 | 2026-11-28 | `94e66af` | feat: add responsive technical skills section Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Skills section structure, reusable cards, and responsive styling |
+| G05 | 2026-11-28 | `1a672d2` | feat: implement interactive project details dialog Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Dialog markup, structured project data, dynamic rendering, and debugging |
+| G06 | 2026-11-28 | `e075b0b` | feat: add dynamic GitHub insights dashboard Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Repository aggregation, language visualization, and API response reuse |
+| G07 | 2026-11-28 | `765ed11` | feat: integrate functional contact form with Formspree Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Formspree integration, asynchronous submission, loading states, and error handling |
+| G08 | 2026-11-28 | `1b5be76` | fix: improve accessibility, responsive layout, SEO and error handling Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Final code review and quality improvement suggestions |
+| G09 | 2026-11-28 | `658fbfa` | docs: add portfolio screenshots and Lighthouse testing evidence Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Evidence selection, screenshot organization, naming, and Git guidance |
+| G10 | 2026-11-28 | `8a151d9` | docs: add comprehensive assignment 4 README with architecture, features, setup, testing and deployment Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Comprehensive README generation |
+| G11 | 2026-11-28 | `780f9eb` | docs: add comprehensive technical documentation covering architecture, implementation, API integration and quality evaluation Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Technical documentation, implementation explanations, and diagrams |
+| G12 | 2026-11-28 | `be2353d` | docs: add comprehensive user guide with feature walkthroughs, accessibility and troubleshooting Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | User Guide generation |
+| G13 | 2026-11-28 | `fd6b7d3` | docs: add comprehensive testing and quality assurance report with functional test cases and Lighthouse evidence Assisted-by: ChatGPT (GPT-6.2) | ChatGPT (GPT-6.2) | Testing Report generation and interpretation of available evidence |
 
 ### 5.3 Commit Summary
 
@@ -1496,7 +1506,7 @@ The progression reflects the increasing technical complexity of the portfolio ac
 
 The conversation title is preserved exactly as used in ChatGPT.
 
-The course associated with this assignment is SWE 363 — Web Engineering.
+The course associated with this assignment is SWE 363 - Web Engineering.
 
 ### 13.2 Conversation Evidence
 
@@ -1568,7 +1578,7 @@ The following index identifies relevant original outputs from the development co
 | A26 | A26 | Original Testing Report draft |
 | A27 | A27 | Original AI Usage Report draft |
 
-This index identifies relevant evidence from the conversation. It does not establish that every artifact has already been exported as a separate file.
+The evidence index in the ZIP maps the original responses and extracted snippets to these activities. Presentation artifacts A28–A32 are also included.
 
 ### 13.5 Evidence Organization
 
@@ -1580,7 +1590,7 @@ The evidence can be organized into the following structure:
 AI-Evidence/
 ├── conversations/
 │   └── Assignment4-SWE343
-├── intermediate-artifacts/
+├── artifacts/
 │   ├── planning/
 │   ├── implementation/
 │   ├── debugging/
@@ -1624,7 +1634,7 @@ The repository contains the AI Usage Report, source code, documentation, screens
 
 The separate evidence package contains the original conversation and intermediate AI outputs.
 
-Any additional AI assistance used during presentation preparation or subsequent submission activities must also be disclosed and included in the final evidence package.
+Presentation assistance is disclosed in Section 4.18 and entries A28–A32. The original and revised slides are included in the updated evidence archive. The supplied updated conversation export includes presentation preparation, script revisions, recording guidance, and the request confirming video completion. Original responses and script versions are preserved in the evidence archive. The export contains image and attachment references rather than embedded attachment bytes; available original slide files are included separately.
 
 ### 13.8 Evidence Integrity
 
@@ -1745,17 +1755,17 @@ I declare that this report and the attached evidence document all of my AI use i
 
 **Student ID:** 202366050
 
-**Course:** SWE 363 — Web Engineering
+**Course:** SWE 363 - Web Engineering
 
-**Assignment:** 4 — Personal Web Application
+**Assignment:** 4 - Personal Web Application
 
 **AI Tool:** ChatGPT (GPT-6.2)
 
 **Primary AI Conversation:** Assignment4-SWE343
 
-**Date:** ____________________
+**Date:** November 28, 2026
 
-**Signature:** ____________________
+
 
 ---
 
@@ -1775,6 +1785,6 @@ I declare that this report and the attached evidence document all of my AI use i
 
 **End of AI Usage Report**
 
-SWE 363 — Web Engineering  
-Assignment 4 — Personal Web Application  
-Lama Alothman — 202366050
+SWE 363 - Web Engineering  
+Assignment 4 - Personal Web Application  
+Lama Alothman - 202366050
