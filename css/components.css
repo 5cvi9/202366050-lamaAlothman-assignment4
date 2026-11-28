@@ -307,3 +307,81 @@ body.light-mode #github-grid .project-card a,
 body.light-mode #github-retry {
     color: white;
 }
+/* HERO ACTIONS */
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.hero-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.hero-btn-primary {
+    background: var(--accent);
+    color: var(--dark-navy);
+}
+
+.hero-btn-primary:hover {
+    background: #a7d2c9;
+}
+
+.hero-btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.hero-btn-secondary:hover {
+    background: var(--accent);
+    color: var(--dark-navy);
+}
+
+/* Light theme */
+
+body.light-mode .hero-btn-primary {
+    background: var(--teal);
+    color: #ffffff;
+}
+
+body.light-mode .hero-btn-primary:hover {
+    background: var(--green);
+}
+
+body.light-mode .hero-btn-secondary {
+    color: var(--teal);
+    border-color: var(--teal);
+}
+
+body.light-mode .hero-btn-secondary:hover {
+    background: var(--teal);
+    color: #ffffff;
+}
+
+/* Keyboard accessibility */
+
+.hero-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+body.light-mode .hero-btn:focus-visible {
+    outline-color: var(--teal);
+}

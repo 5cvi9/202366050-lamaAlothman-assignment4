@@ -88,5 +88,16 @@
     form {
         padding: 20px;
     }
-}
 
+    /* Hero buttons on mobile */
+
+    .hero-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-btn {
+        width: 100%;
+        max-width: 260px;
+    }
+}
