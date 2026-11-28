@@ -18,6 +18,12 @@
     .contact-container {
         gap: 40px;
     }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: auto;
+    }
 }
 
 /* Mobile screens:
@@ -99,5 +105,13 @@
     .hero-btn {
         width: 100%;
         max-width: 260px;
+    }
+
+    #skills h2 {
+        font-size: 2rem;
+    }
+
+    .skill-card {
+        padding: 20px;
     }
 }

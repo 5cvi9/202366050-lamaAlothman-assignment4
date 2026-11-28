@@ -684,3 +684,30 @@ button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+
+/* TECHNICAL SKILLS SECTION */
+
+#skills {
+    max-width: 1200px;
+    margin: auto;
+    background: var(--background);
+    text-align: center;
+}
+
+#skills h2 {
+    margin-bottom: 15px;
+    color: var(--text);
+    font-size: 2.4rem;
+}
+
+.skills-intro {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    color: var(--muted);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
