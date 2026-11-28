@@ -636,3 +636,21 @@ body.light-mode .hero-btn:focus-visible {
     opacity: 0.75;
     cursor: wait;
 }
+
+/* FINAL ACCESSIBILITY IMPROVEMENTS */
+
+body:not(.light-mode) #submit-message {
+    color: var(--dark-navy);
+}
+
+.project-card small {
+    color: var(--muted);
+}
+
+body.light-mode a:focus-visible,
+body.light-mode button:focus-visible,
+body.light-mode input:focus-visible,
+body.light-mode textarea:focus-visible,
+body.light-mode select:focus-visible {
+    outline-color: var(--teal);
+}

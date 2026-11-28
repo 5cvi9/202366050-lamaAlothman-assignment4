@@ -570,6 +570,7 @@ async function loadRepos() {
         setStatus("");
 
     } catch (error) {
+        githubInsights.hidden = true;
         console.error("Failed to load GitHub repositories:", error);
 
         if (error.name === "AbortError") {

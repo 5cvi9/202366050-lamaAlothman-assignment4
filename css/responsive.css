@@ -28,6 +28,24 @@
     .insights-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    html {
+        scroll-padding-top: 140px;
+    }
+
+    .email {
+        overflow-wrap: anywhere;
+    }
 }
 
 /* Mobile screens:
@@ -133,15 +151,40 @@
     #dialog-image {
         max-height: 180px;
     }
+
     .insight-card {
         padding: 18px 10px;
     }
-    
+
     .insight-card strong {
         font-size: 1.6rem;
     }
-    
+
     .language-breakdown {
         padding: 18px;
+    }
+}
+
+/* Respect user motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .project-card:hover,
+    .project-card:hover .project-image img,
+    .social-icons img:hover,
+    .contact-social-icons img:hover,
+    #theme-toggle:hover {
+        transform: none;
     }
 }
