@@ -542,3 +542,84 @@ body.light-mode .hero-btn:focus-visible {
     outline: 3px solid var(--teal);
     outline-offset: 3px;
 }
+
+/* GITHUB INSIGHTS */
+
+#github-insights {
+    margin: 35px 0;
+    text-align: left;
+}
+
+#github-insights[hidden] {
+    display: none;
+}
+
+#github-insights h3 {
+    margin-bottom: 18px;
+    color: var(--text);
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.insight-card {
+    padding: 24px 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.insight-card strong {
+    display: block;
+    color: var(--teal);
+    font-size: 2rem;
+}
+
+.insight-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.language-breakdown {
+    margin-top: 24px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.language-item {
+    margin-bottom: 16px;
+}
+
+.language-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.language-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.language-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 10px;
+}
+
+.insights-note {
+    margin: 12px 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+}

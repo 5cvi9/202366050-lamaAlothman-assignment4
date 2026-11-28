@@ -353,11 +353,104 @@ function createCard({ name, description, language, html_url }) {
     card.append(title, desc, lang, link);
     return card;
 }
+// ========================================
+// GITHUB INSIGHTS
+// ========================================
 
+const githubInsights =
+    document.getElementById("github-insights");
+
+function renderGitHubInsights(repos) {
+    const totalStars = repos.reduce(
+        (total, repo) => total + (repo.stargazers_count || 0),
+        0
+    );
+
+    const totalForks = repos.reduce(
+        (total, repo) => total + (repo.forks_count || 0),
+        0
+    );
+
+    // Count repositories by their primary language
+    const languages = new Map();
+
+    repos.forEach((repo) => {
+        if (repo.language) {
+            languages.set(
+                repo.language,
+                (languages.get(repo.language) || 0) + 1
+            );
+        }
+    });
+
+    document.getElementById("total-repos")
+        .textContent = repos.length;
+
+    document.getElementById("total-stars")
+        .textContent = totalStars;
+
+    document.getElementById("total-forks")
+        .textContent = totalForks;
+
+    document.getElementById("total-languages")
+        .textContent = languages.size;
+
+    const languageList =
+        document.getElementById("language-list");
+
+    languageList.replaceChildren();
+
+    const sortedLanguages = [...languages.entries()]
+        .sort((a, b) => b[1] - a[1]);
+
+    const totalWithLanguage = sortedLanguages.reduce(
+        (total, entry) => total + entry[1],
+        0
+    );
+
+    if (totalWithLanguage === 0) {
+        languageList.textContent =
+            "No language information available.";
+    }
+
+    sortedLanguages.forEach(([language, count]) => {
+        const percentage =
+            (count / totalWithLanguage) * 100;
+
+        const item = document.createElement("div");
+        item.className = "language-item";
+
+        const label = document.createElement("div");
+        label.className = "language-label";
+
+        const name = document.createElement("span");
+        name.textContent = language;
+
+        const value = document.createElement("span");
+        value.textContent = `${percentage.toFixed(1)}%`;
+
+        label.append(name, value);
+
+        const track = document.createElement("div");
+        track.className = "language-track";
+        track.setAttribute("aria-hidden", "true");
+
+        const fill = document.createElement("div");
+        fill.className = "language-fill";
+        fill.style.width = `${percentage}%`;
+
+        track.appendChild(fill);
+        item.append(label, track);
+        languageList.appendChild(item);
+    });
+
+    githubInsights.hidden = false;
+}
 
 async function loadRepos() {
     setStatus("Loading repositories...");
     grid.replaceChildren();
+    githubInsights.hidden = true;
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 10000);
@@ -376,12 +469,16 @@ async function loadRepos() {
             throw new Error(`HTTP_${res.status}`);
         }
 
-        const repos = (await res.json())
+        const allRepos = (await res.json())
             .filter(repo => !repo.fork)
             .sort((a, b) =>
                 new Date(b.updated_at) - new Date(a.updated_at)
-            )
-            .slice(0, MAX_REPOS);
+            );
+
+        // Calculate insights before limiting displayed repositories
+        renderGitHubInsights(allRepos);
+
+        const repos = allRepos.slice(0, MAX_REPOS);
 
         if (repos.length === 0) {
             setStatus("No public repositories available yet.");
