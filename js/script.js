@@ -54,40 +54,121 @@ function validateField(input) {
 
 const formFields = [nameInput, emailInput, messageInput];
 
-// Validate all fields when the form is submitted
-form.addEventListener("submit", function (event) {
+// ========================================
+// CONTACT FORM SUBMISSION
+// ========================================
+
+const submitButton = document.getElementById("submit-message");
+
+let isSubmitting = false;
+
+// Validate and submit the contact form
+form.addEventListener("submit", async function (event) {
     event.preventDefault();
+
+    // Prevent duplicate submissions
+    if (isSubmitting) {
+        return;
+    }
 
     const results = formFields.map(validateField);
     const isValid = results.every(Boolean);
 
-    if (isValid) {
-        message.textContent =
-            "Your message is ready! This form is for demonstration only.";
+    message.classList.remove("success-message", "form-error");
 
-        message.classList.add("success-message");
-        message.classList.remove("form-error");
-
-        form.reset();
-
-        // Clear validation states after successful submission
-        formFields.forEach(function (input) {
-            showError(input, `${input.id}-error`, "");
-            input.removeAttribute("aria-invalid");
-        });
-    } else {
+    // Stop submission if validation fails
+    if (!isValid) {
         message.textContent =
             "Please correct the highlighted fields before continuing.";
 
-        message.classList.remove("success-message");
         message.classList.add("form-error");
 
-        // Focus on the first invalid field
         const firstInvalid = form.querySelector(".input-error");
 
         if (firstInvalid) {
             firstInvalid.focus();
         }
+
+        return;
+    }
+
+    // Prepare the form data
+    const formData = new FormData(form);
+
+    // Set loading state
+    isSubmitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+
+    form.setAttribute("aria-busy", "true");
+
+    formFields.forEach((input) => {
+        input.disabled = true;
+    });
+
+    message.textContent = "Sending your message...";
+
+    const controller = new AbortController();
+
+    const timeoutId = setTimeout(() => {
+        controller.abort();
+    }, 15000);
+
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: formData,
+            headers: {
+                Accept: "application/json"
+            },
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            throw new Error("Submission failed");
+        }
+
+        // Successful submission
+        message.textContent =
+            "Thank you! Your message has been sent successfully.";
+
+        message.classList.add("success-message");
+
+        form.reset();
+
+        // Clear validation states
+        formFields.forEach((input) => {
+            showError(input, `${input.id}-error`, "");
+            input.removeAttribute("aria-invalid");
+        });
+
+    } catch (error) {
+
+        // Preserve user input if submission fails
+        message.classList.add("form-error");
+
+        if (error.name === "AbortError") {
+            message.textContent =
+                "The request timed out. Delivery could not be confirmed.";
+        } else {
+            message.textContent =
+                "Unable to send your message. Please try again or contact me by email.";
+        }
+
+    } finally {
+
+        // Restore the form after success or failure
+        clearTimeout(timeoutId);
+
+        isSubmitting = false;
+        submitButton.disabled = false;
+        submitButton.textContent = "Send Message";
+
+        form.removeAttribute("aria-busy");
+
+        formFields.forEach((input) => {
+            input.disabled = false;
+        });
     }
 });
 
